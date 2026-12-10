@@ -37,12 +37,16 @@
     .font-mono {
       font-family: 'JetBrains Mono', monospace;
     }
+    /* Con trỏ kính lúp cho ảnh có thể phóng to */
+    .zoomable-img {
+      cursor: zoom-in;
+    }
   </style>
 </head>
 
 <body class="text-slate-800 dark:text-slate-200 antialiased selection:bg-blue-600 selection:text-white">
 
-  <!-- ==================== 1. THANH ĐIỀU HƯỚNG (NAVBAR TO HƠN) ==================== -->
+  <!-- ==================== 1. THANH ĐIỀU HƯỚNG (NAVBAR) ==================== -->
   <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/70 dark:border-slate-800/80 transition-colors">
     <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
       <a href="#" class="font-mono font-bold text-base md:text-lg text-slate-900 dark:text-white tracking-tight" data-i18n="nav_brand">
@@ -50,14 +54,15 @@
       </a>
 
       <div class="flex items-center gap-4 md:gap-7">
-        <nav class="hidden md:flex items-center gap-6 text-base font-medium text-slate-600 dark:text-slate-300">
+        <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-sm lg:text-base font-medium text-slate-600 dark:text-slate-300">
           <a href="#projects" class="hover:text-blue-600 dark:hover:text-blue-400 transition" data-i18n="nav_projects">Nghiên cứu</a>
           <a href="#publications" class="hover:text-blue-600 dark:hover:text-blue-400 transition" data-i18n="nav_publications">Công bố</a>
+          <a href="#press" class="hover:text-blue-600 dark:hover:text-blue-400 transition" data-i18n="nav_press">Báo chí</a>
           <a href="#education" class="hover:text-blue-600 dark:hover:text-blue-400 transition" data-i18n="nav_education">Học vấn & Kỹ năng</a>
           <a href="#contact" class="hover:text-blue-600 dark:hover:text-blue-400 transition" data-i18n="nav_contact">Liên hệ</a>
         </nav>
 
-        <!-- Cụm nút chức năng: Chuyển ngôn ngữ (To hơn) + Chuyển Sáng/Tối -->
+        <!-- Cụm nút chức năng: Chuyển ngôn ngữ + Chuyển Sáng/Tối -->
         <div class="flex items-center gap-2.5">
           <button onclick="toggleLanguage()" aria-label="Chuyển đổi ngôn ngữ / Switch language"
             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-sm md:text-base font-mono transition cursor-pointer">
@@ -111,7 +116,6 @@
 
           <a href="https://github.com/HoagnDawg35" target="_blank"
             class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/90 dark:bg-slate-900 hover:bg-white dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm md:text-base font-medium shadow-2xs transition">
-            <!-- Inline SVG GitHub Icon (Khắc phục lỗi mất icon) -->
             <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
               <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
             </svg>
@@ -142,41 +146,206 @@
 
     <!-- ==================== 3. KINH NGHIỆM NGHIÊN CỨU & DỰ ÁN ==================== -->
     <section id="projects" class="py-16 border-b border-slate-200/70 dark:border-slate-800/80">
-      <h2 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mb-8" data-i18n="projects_heading">Kinh nghiệm Nghiên cứu</h2>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <h2 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-white" data-i18n="projects_heading">Kinh nghiệm Nghiên cứu</h2>
 
-      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Thanh lọc nhanh theo chủ đề -->
+        <div id="project-filters" class="flex flex-wrap items-center gap-2 font-mono text-xs">
+          <button onclick="filterProjects('all')" data-filter="all"
+            class="filter-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white font-semibold shadow-2xs transition cursor-pointer" data-i18n="filter_all">
+            Tất cả
+          </button>
+          <button onclick="filterProjects('multimodal')" data-filter="multimodal"
+            class="filter-btn px-3 py-1.5 rounded-lg bg-white/80 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-400 transition cursor-pointer">
+            Multimodal & OCR
+          </button>
+          <button onclick="filterProjects('vision3d')" data-filter="vision3d"
+            class="filter-btn px-3 py-1.5 rounded-lg bg-white/80 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-400 transition cursor-pointer">
+            3D Vision
+          </button>
+          <button onclick="filterProjects('embedded')" data-filter="embedded"
+            class="filter-btn px-3 py-1.5 rounded-lg bg-white/80 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-400 transition cursor-pointer">
+            Embedded AI
+          </button>
+        </div>
+      </div>
+
+      <div id="projects-list" class="space-y-8">
+
+        <!-- Dự án 0 (Mới nhất): AIC 2026 Track 4 -->
+        <article data-category="multimodal" class="project-card rounded-2xl bg-white/85 dark:bg-slate-900/75 backdrop-blur-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition">
+          <div class="relative group w-full bg-white dark:bg-slate-950/70 border-b border-slate-200/80 dark:border-slate-800 p-3 sm:p-5 flex items-center justify-center">
+            <img 
+              src="./documents/Pipeline-aic26-v1.png" 
+              alt="AIC 2026 Track 4 Retrieval & Reranking Pipeline"
+              onclick="openLightbox(this.src, this.alt)"
+              onerror="this.parentElement.innerHTML='<div class=\'py-8 text-center font-mono text-xs text-slate-400\'>[Đặt ảnh sơ đồ tại: ./documents/Pipeline-aic26-v1.png]</div>'"
+              class="zoomable-img w-full max-h-72 object-contain rounded-lg transition duration-300 group-hover:scale-[1.01]"
+            />
+            <span class="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white font-mono text-[11px] opacity-0 group-hover:opacity-100 transition flex items-center gap-1">
+              <i data-lucide="maximize-2" class="w-3 h-3"></i>
+              <span data-i18n="zoom_hint">Phóng to</span>
+            </span>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 mb-2">
+              <span class="text-blue-600 dark:text-blue-400 font-medium" data-i18n="proj0_tag">NVIDIA AI City Challenge 2026 • Track 4 (04–07/2026)</span>
+              <div class="flex items-center gap-3">
+                <a href="https://www.aicitychallenge.org/2026-track4/" target="_blank" class="hover:text-blue-600 dark:hover:text-blue-400 transition" title="Competition Website">
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+                <a href="https://github.com/HoagnDawg35" target="_blank" class="hover:text-blue-600 dark:hover:text-blue-400 transition" title="GitHub">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white" data-i18n="proj0_title">
+              Truy xuất Người theo Mô tả Văn bản & Hành vi Bất thường (Text-Based Person Re-ID)
+            </h3>
+
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n-html="proj0_desc">
+              Xây dựng hệ thống truy xuất đa phương thức (Cross-Modal Retrieval) trên tập chuẩn <strong class="text-slate-900 dark:text-white">Pedestrian Anomaly Behavior (PAB)</strong> quy mô lớn (hơn 36.700 ảnh gallery). Huấn luyện tinh chỉnh kết hợp bộ ba mô hình <strong class="text-slate-900 dark:text-white">CMP</strong>, <strong class="text-slate-900 dark:text-white">Meta PE-Core</strong> và <strong class="text-slate-900 dark:text-white">Qwen3-VL-Embedding</strong>, hợp nhất kết quả qua thuật toán <strong class="text-blue-600 dark:text-blue-400">Reciprocal Rank Fusion (RRF)</strong> trước khi tái xếp hạng tinh chỉnh bằng <strong class="text-slate-900 dark:text-white">Qwen3-VL-Reranker</strong> với prompt chuyên biệt.
+            </p>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2 font-mono text-xs text-slate-600 dark:text-slate-300">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Qwen3-VL</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Meta PE-Core</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">CMP</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">RRF Ensemble</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Cross-Modal Retrieval</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Dự án ICPR 2026 LRLPR -->
+        <article data-category="multimodal" class="project-card rounded-2xl bg-white/85 dark:bg-slate-900/75 backdrop-blur-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition">
+          <div class="relative group w-full bg-white dark:bg-slate-950/70 border-b border-slate-200/80 dark:border-slate-800 p-3 sm:p-5 flex items-center justify-center">
+            <img 
+              src="./documents/pipeline-icpr2026.png" 
+              alt="ICPR 2026 LRLPR Multi-Frame Sequence Recognition Pipeline"
+              onclick="openLightbox(this.src, this.alt)"
+              onerror="this.parentElement.innerHTML='<div class=\'py-8 text-center font-mono text-xs text-slate-400\'>[Đặt ảnh sơ đồ tại: ./documents/pipeline-icpr26.jpg]</div>'"
+              class="zoomable-img w-full max-h-72 object-contain rounded-lg transition duration-300 group-hover:scale-[1.01]"
+            />
+            <span class="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white font-mono text-[11px] opacity-0 group-hover:opacity-100 transition flex items-center gap-1">
+              <i data-lucide="maximize-2" class="w-3 h-3"></i>
+              <span data-i18n="zoom_hint">Phóng to</span>
+            </span>
+          </div>
+
+          <div class="p-6">
+            <div class="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 mb-2">
+              <span class="text-indigo-600 dark:text-indigo-400 font-medium" data-i18n="proj_lrlpr_tag">ICPR 2026 Competition • Đầu năm 2026</span>
+              <div class="flex items-center gap-3">
+                <a href="https://icpr26lrlpr.github.io/" target="_blank" class="hover:text-blue-600 dark:hover:text-blue-400 transition" title="Competition Website">
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+                <a href="https://github.com/HoagnDawg35" target="_blank" class="hover:text-blue-600 dark:hover:text-blue-400 transition" title="GitHub">
+                  <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white" data-i18n="proj_lrlpr_title">
+              Nhận diện Biển số xe Đa khung hình Độ phân giải thấp (ICPR 2026 LRLPR)
+            </h3>
+
+            <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n-html="proj_lrlpr_desc">
+              Thiết kế kiến trúc nhận diện chuỗi ký tự từ 5 khung hình liên tiếp cho bài toán <strong class="text-slate-900 dark:text-white">Low-Resolution License Plate Recognition (LRLPR)</strong>. Pipeline kết hợp <strong class="text-slate-900 dark:text-white">Spatial Transformer Network (STN)</strong> để căn chỉnh biến dạng không gian, trích xuất đặc trưng qua <strong class="text-slate-900 dark:text-white">ResNet34</strong> & <strong class="text-slate-900 dark:text-white">Multi-Head Channel Attention</strong>, hợp nhất thông tin theo thời gian bằng <strong class="text-blue-600 dark:text-blue-400">Attention Fusion</strong> và giải mã chuỗi qua <strong class="text-slate-900 dark:text-white">Transformer Encoder + CTC Head</strong>.
+            </p>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2 font-mono text-xs text-slate-600 dark:text-slate-300">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">PyTorch</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">STN + ResNet34</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Attention Fusion</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Transformer + CTC</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Multi-Frame OCR</span>
+            </div>
+          </div>
+        </article>
 
         <!-- Dự án 1: Multi-camera 3D Tracking -->
-        <article class="rounded-2xl bg-white/85 dark:bg-slate-900/75 backdrop-blur-sm border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
+        <article data-category="vision3d" class="project-card rounded-2xl bg-white/85 dark:bg-slate-900/75 backdrop-blur-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition">
+          <div class="relative group w-full bg-white dark:bg-slate-950/70 border-b border-slate-200/80 dark:border-slate-800 p-3 sm:p-5 flex items-center justify-center">
+            <img 
+              src="./documents/pipeline-aic25-v1.png" 
+              alt="VGCRTrack Multi-Camera 3D Tracking Pipeline"
+              onclick="openLightbox(this.src, this.alt)"
+              onerror="this.parentElement.innerHTML='<div class=\'py-8 text-center font-mono text-xs text-slate-400\'>[Đặt ảnh sơ đồ tại: ./documents/pipeline-aic25-v1.png]</div>'"
+              class="zoomable-img w-full max-h-72 object-contain rounded-lg transition duration-300 group-hover:scale-[1.01]"
+            />
+            <span class="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white font-mono text-[11px] opacity-0 group-hover:opacity-100 transition flex items-center gap-1">
+              <i data-lucide="maximize-2" class="w-3 h-3"></i>
+              <span data-i18n="zoom_hint">Phóng to</span>
+            </span>
+          </div>
+
+          <div class="p-6">
             <div class="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 mb-2">
               <span class="text-blue-600 dark:text-blue-400 font-medium" data-i18n="proj1_tag">NVIDIA AI City Challenge • 04–07/2025</span>
-              <a href="https://github.com/HoagnDawg35" target="_blank" class="hover:text-blue-600 dark:hover:text-blue-400 transition" title="GitHub">
+              <a href="https://github.com/HoagnDawg35/VGCRTrack" target="_blank" class="hover:text-blue-600 dark:hover:text-blue-400 transition" title="GitHub">
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                   <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
                 </svg>
               </a>
             </div>
 
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="proj1_title">
+            <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white" data-i18n="proj1_title">
               Theo dõi Đa đối tượng 3D Đa camera (MC-MOT 3D)
             </h3>
 
             <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n-html="proj1_desc">
               Thiết kế framework theo dõi 3D trực tuyến, đề xuất độ đo khoảng cách Fréchet theo quỹ đạo, 3D IoU và thuật toán tinh chỉnh tâm hình học <strong class="text-slate-900 dark:text-white">VGCR</strong>. Nhóm đạt <strong class="text-blue-600 dark:text-blue-400">Hạng 4 (Top 4) Track 1</strong> tại AI City Challenge 2025.
             </p>
-          </div>
 
-          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2 font-mono text-xs text-slate-600 dark:text-slate-300">
-            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">PyTorch</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">3D Vision</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Multi-Camera</span>
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2 font-mono text-xs text-slate-600 dark:text-slate-300">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">PyTorch</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">3D Vision</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Multi-Camera</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">VGCR</span>
+            </div>
           </div>
         </article>
 
-        <!-- Dự án 2: Depth-Camera SLAM -->
-        <article class="rounded-2xl bg-white/85 dark:bg-slate-900/75 backdrop-blur-sm border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm hover:shadow-md transition flex flex-col justify-between">
-          <div>
+        <!-- Dự án 2: Depth-Camera SLAM trên NVIDIA Jetson Orin (Mặc định thu gọn khi ở chế độ All) -->
+        <article data-category="embedded" data-extra="true" class="project-card hidden rounded-2xl bg-white/85 dark:bg-slate-900/75 backdrop-blur-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition">
+          <div class="w-full bg-slate-100/70 dark:bg-slate-950/70 border-b border-slate-200/80 dark:border-slate-800 p-3 sm:p-5 grid sm:grid-cols-2 gap-4">
+            <figure class="flex flex-col items-center">
+              <div class="relative group w-full h-56 sm:h-64 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
+                <img 
+                  src="./documents/autonomous_vehicle_3D_SLAM.jpg" 
+                  alt="Autonomous Vehicle Hardware Prototype (Jetson Orin & RealSense D455)"
+                  onclick="openLightbox(this.src, this.alt)"
+                  class="zoomable-img w-full h-full object-cover hover:scale-105 transition duration-300"
+                />
+              </div>
+              <figcaption class="mt-2 font-mono text-xs text-slate-500 dark:text-slate-400 text-center" data-i18n="proj2_cap1">
+                Mô hình phần cứng: Jetson Orin + Intel RealSense D455
+              </figcaption>
+            </figure>
+
+            <figure class="flex flex-col items-center">
+              <div class="relative group w-full h-56 sm:h-64 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900">
+                <img 
+                  src="./documents/autonomous_vehicle_3D_SLAM_results.jpg" 
+                  alt="3D SLAM Environment Reconstruction Results"
+                  onclick="openLightbox(this.src, this.alt)"
+                  class="zoomable-img w-full h-full object-cover hover:scale-105 transition duration-300"
+                />
+              </div>
+              <figcaption class="mt-2 font-mono text-xs text-slate-500 dark:text-slate-400 text-center" data-i18n="proj2_cap2">
+                Kết quả quét chiều sâu & dựng bản đồ 3D thời gian thực
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="p-6">
             <div class="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 mb-2">
               <span class="text-sky-600 dark:text-sky-400 font-medium" data-i18n="proj2_tag">Embedded AI • 03–04/2025</span>
               <a href="https://github.com/HoagnDawg35" target="_blank" class="hover:text-blue-600 dark:hover:text-blue-400 transition" title="GitHub">
@@ -186,45 +355,285 @@
               </a>
             </div>
 
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white" data-i18n="proj2_title">
+            <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white" data-i18n="proj2_title">
               Depth-Camera SLAM trên NVIDIA Jetson Orin
             </h3>
 
             <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n-html="proj2_desc">
               Phát triển hệ thống AI nhúng tích hợp <strong class="text-slate-900 dark:text-white">NVIDIA Jetson Orin</strong> và camera chiều sâu <strong class="text-slate-900 dark:text-white">Intel RealSense D455</strong> để quét môi trường, tái tạo 3D và tối ưu pipeline suy luận thời gian thực phục vụ điều hướng robot.
             </p>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2 font-mono text-xs text-slate-600 dark:text-slate-300">
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Jetson Orin</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">RealSense D455</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">3D SLAM / ROS</span>
+              <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">OpenCV</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- Nút Xem thêm / Thu gọn dự án -->
+      <div id="toggle-projects-wrap" class="mt-8 text-center">
+        <button onclick="toggleExtraProjects()" id="toggle-projects-btn"
+          class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white/90 dark:bg-slate-900 hover:bg-white dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-mono text-xs font-medium shadow-2xs transition cursor-pointer">
+          <span id="toggle-projects-text" data-i18n="proj_show_more">Xem thêm dự án trước đó (1)</span>
+          <i id="toggle-projects-icon" data-lucide="chevron-down" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 4. CÔNG BỐ KHOA HỌC (PUBLICATIONS) ==================== -->
+    <section id="publications" class="py-16 border-b border-slate-200/70 dark:border-slate-800/80">
+      <h2 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mb-8" data-i18n="pub_heading">Công bố Khoa học</h2>
+
+      <div class="space-y-8">
+        <!-- Thẻ bài báo 1: VGCRTrack -->
+        <article class="rounded-2xl bg-white/90 dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition">
+          <div class="relative group w-full bg-white dark:bg-slate-950/60 border-b border-slate-200/80 dark:border-slate-800 p-3 sm:p-5 flex items-center justify-center">
+            <img 
+              src="./documents/pipeline-aic25-v1.png" 
+              alt="VGCRTrack Pipeline Diagram"
+              onclick="openLightbox(this.src, this.alt)"
+              onerror="this.parentElement.innerHTML='<div class=\'py-10 text-center font-mono text-xs text-slate-400\'>[Đặt ảnh sơ đồ kiến trúc tại: ./documents/pipeline-aic25-v1.png]</div>'"
+              class="zoomable-img w-full max-h-80 object-contain rounded-lg transition duration-300 group-hover:scale-[1.01]"
+            />
+            <span class="pointer-events-none absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-slate-900/75 text-white font-mono text-[11px] opacity-0 group-hover:opacity-100 transition flex items-center gap-1">
+              <i data-lucide="maximize-2" class="w-3 h-3"></i>
+              <span data-i18n="zoom_hint">Phóng to</span>
+            </span>
           </div>
 
-          <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap gap-2 font-mono text-xs text-slate-600 dark:text-slate-300">
-            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Jetson Orin</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">RealSense D455</span>
-            <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">SLAM / OpenCV</span>
+          <div class="p-6 md:p-7">
+            <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white leading-snug">
+              VGCRTrack: Multi-Camera 3D Tracking with View-Aware Geometric Center Refinement
+            </h3>
+
+            <p class="mt-2 text-sm text-slate-600 dark:text-slate-300">
+              Co-Authors including <strong class="text-slate-900 dark:text-white underline decoration-blue-500/60 underline-offset-4">Huy-Hoang Dang</strong>
+            </p>
+
+            <div class="mt-3 flex flex-wrap items-center gap-2 text-xs md:text-sm">
+              <span class="text-slate-500 dark:text-slate-400">
+                International Conference on Computer Vision (ICCV) 2025
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full font-mono text-xs font-medium bg-blue-50 dark:bg-blue-950/80 text-blue-600 dark:text-blue-400 border border-blue-200/80 dark:border-blue-800/70">
+                Workshop
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full font-mono text-xs font-medium bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 border border-emerald-200/80 dark:border-emerald-800/70">
+                Accepted
+              </span>
+            </div>
+
+            <div class="mt-3">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-medium bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800/60">
+                <i data-lucide="award" class="w-3.5 h-3.5 text-amber-500"></i>
+                <span data-i18n="pub1_award">Hạng 4 — NVIDIA AI City Challenge 2025 (Track 1)</span>
+              </span>
+            </div>
+
+            <p class="mt-4 text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="pub1_abstract">
+              Đề xuất framework theo dõi đa đối tượng 3D đa camera trực tuyến kết hợp cơ chế tinh chỉnh tâm hình học nhận biết góc nhìn (VGCR), độ đo khoảng cách Fréchet theo quỹ đạo và 3D IoU nhằm giảm sai số định vị không gian và nâng cao tính nhất quán theo thời gian.
+            </p>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-2.5 font-mono text-xs">
+              <a href="#" target="_blank"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+                <span>PDF</span>
+              </a>
+
+              <a href="https://github.com/HoagnDawg35/VGCRTrack" target="_blank"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+                <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                <span>Code</span>
+              </a>
+
+              <button onclick="toggleBibtex('bibtex-vgcr')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-slate-100/80 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer">
+                <i data-lucide="quote" class="w-3.5 h-3.5"></i>
+                <span>BibTeX</span>
+              </button>
+            </div>
+
+            <pre id="bibtex-vgcr" class="hidden mt-3 p-3.5 rounded-xl bg-slate-900 text-slate-200 text-xs font-mono overflow-x-auto border border-slate-700">@inproceedings{vgcrtrack2025,
+  title     = {VGCRTrack: Multi-Camera 3D Tracking with View-Aware Geometric Center Refinement},
+  author    = {Dang, Huy-Hoang and Co-Authors},
+  booktitle = {Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV) Workshops},
+  year      = {2025}
+}</pre>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 5. BÁO CHÍ & TRUYỀN THÔNG (MEDIA & PRESS) ==================== -->
+    <section id="press" class="py-16 border-b border-slate-200/70 dark:border-slate-800/80">
+      <div class="flex items-center justify-between gap-4 mb-8">
+        <h2 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-white" data-i18n="press_heading">Báo chí & Truyền thông</h2>
+        <span class="font-mono text-xs text-slate-400 dark:text-slate-500 hidden sm:inline" data-i18n="press_click_hint">Bấm vào ảnh để phóng to đọc chi tiết</span>
+      </div>
+
+      <div class="space-y-8">
+
+        <!-- Tin 1 (Mới nhất): Chung kết & Giải thưởng Euréka 2025 - Lĩnh vực CNTT -->
+        <article class="rounded-2xl bg-white/90 dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition">
+          
+          <!-- Khung 2 ảnh minh họa: dùng object-contain để không mất chữ + click để phóng to -->
+          <div class="w-full bg-slate-100/70 dark:bg-slate-950/70 border-b border-slate-200/80 dark:border-slate-800 p-3 sm:p-5 grid sm:grid-cols-2 gap-4">
+            <figure class="flex flex-col items-center">
+              <div class="relative group w-full h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-2 flex items-center justify-center">
+                <img 
+                  src="./documents/Eureka_HCMUTE.jpg" 
+                  alt="Chúc mừng đề tài lĩnh vực CNTT của HCM-UTE vào Chung kết Euréka 2025"
+                  onclick="openLightbox(this.src, this.alt)"
+                  class="zoomable-img w-full h-full object-contain transition duration-300 group-hover:scale-[1.02]"
+                />
+                <span class="pointer-events-none absolute bottom-2.5 right-2.5 p-1.5 rounded-lg bg-slate-900/75 text-white opacity-0 group-hover:opacity-100 transition">
+                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+              <figcaption class="mt-2 font-mono text-xs text-slate-500 dark:text-slate-400 text-center" data-i18n="press_eur_cap1">
+                Ấn phẩm tuyên dương đề tài duy nhất lĩnh vực CNTT của HCM-UTE
+              </figcaption>
+            </figure>
+
+            <figure class="flex flex-col items-center">
+              <div class="relative group w-full h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-2 flex items-center justify-center">
+                <img 
+                  src="./documents/Eureka_Final_Anouncement.jpg" 
+                  alt="Thông báo Vòng Chung kết Giải thưởng Euréka lần thứ 27 năm 2025"
+                  onclick="openLightbox(this.src, this.alt)"
+                  class="zoomable-img w-full h-full object-contain transition duration-300 group-hover:scale-[1.02]"
+                />
+                <span class="pointer-events-none absolute bottom-2.5 right-2.5 p-1.5 rounded-lg bg-slate-900/75 text-white opacity-0 group-hover:opacity-100 transition">
+                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+              <figcaption class="mt-2 font-mono text-xs text-slate-500 dark:text-slate-400 text-center" data-i18n="press_eur_cap2">
+                Thông báo Vòng Chung kết Giải thưởng Euréka lần thứ 27 (2025)
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Nội dung chi tiết -->
+          <div class="p-6 md:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-semibold">
+                <i data-lucide="award" class="w-3.5 h-3.5"></i>
+                <span data-i18n="press_eur_source">HCM-UTE Official Channels • Giải thưởng Euréka 2025</span>
+              </span>
+            </div>
+
+            <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white leading-snug" data-i18n="press_eur_title">
+              Đại diện duy nhất lĩnh vực Công nghệ Thông tin của HCM-UTE tại Vòng Chung kết Giải thưởng Sinh viên Nghiên cứu Khoa học Euréka 2025
+            </h3>
+
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n-html="press_eur_desc">
+              Được các kênh truyền thông chính thức của Trường Đại học Công nghệ Kỹ thuật TP.HCM (<strong class="text-slate-900 dark:text-white">Tuổi Trẻ HCM-UTE</strong>, <strong class="text-slate-900 dark:text-white">HCMUTE Media</strong> và <strong class="text-slate-900 dark:text-white">Phòng Khoa học Công nghệ</strong>) tuyên dương khi trở thành <strong class="text-blue-600 dark:text-blue-400">đề tài duy nhất thuộc lĩnh vực Công nghệ Thông tin</strong> của trường xuất sắc tiến vào Vòng Chung kết và đạt giải thưởng <strong class="text-slate-900 dark:text-white">Euréka lần thứ 27 năm 2025</strong>.
+            </p>
+
+            <!-- Hàng nút liên kết tới cả 3 bài viết của các phòng ban -->
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center gap-2.5 font-mono text-xs">
+              <a href="https://www.facebook.com/share/p/1CZfTebxfD/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-medium shadow-2xs transition">
+                <span data-i18n="press_eur_btn1">Tuổi Trẻ HCM-UTE</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+
+              <a href="https://www.facebook.com/share/p/1HBaWEpkns/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+                <span data-i18n="press_eur_btn2">HCMUTE Media</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+
+              <a href="https://www.facebook.com/share/p/1FEuur2WFh/" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-blue-600 hover:text-white dark:hover:bg-blue-600 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition">
+                <span data-i18n="press_eur_btn3">Khoa học Công nghệ HCM-UTE</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tin 2: Bài báo Tiền Phong Online (07/06/2025) -->
+        <article class="rounded-2xl bg-white/90 dark:bg-slate-900/80 backdrop-blur-sm border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-md transition">
+          
+          <!-- Khung 2 ảnh minh họa: dùng object-contain để hiển thị trọn vẹn bài báo & giao diện demo -->
+          <div class="w-full bg-slate-100/70 dark:bg-slate-950/70 border-b border-slate-200/80 dark:border-slate-800 p-3 sm:p-5 grid sm:grid-cols-2 gap-4">
+            <figure class="flex flex-col items-center">
+              <div class="relative group w-full h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-2 flex items-center justify-center">
+                <img 
+                  src="./documents/Paper_title.png" 
+                  alt="Bài báo trên Sinh Viên Việt Nam - Tiền Phong Online"
+                  onclick="openLightbox(this.src, this.alt)"
+                  class="zoomable-img w-full h-full object-contain transition duration-300 group-hover:scale-[1.02]"
+                />
+                <span class="pointer-events-none absolute bottom-2.5 right-2.5 p-1.5 rounded-lg bg-slate-900/75 text-white opacity-0 group-hover:opacity-100 transition">
+                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+              <figcaption class="mt-2 font-mono text-xs text-slate-500 dark:text-slate-400 text-center" data-i18n="press1_cap1">
+                Bài viết trên Chuyên trang Sinh Viên Việt Nam — Báo Tiền Phong
+              </figcaption>
+            </figure>
+
+            <figure class="flex flex-col items-center">
+              <div class="relative group w-full h-64 sm:h-72 rounded-xl overflow-hidden border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-2 flex items-center justify-center">
+                <img 
+                  src="./documents/Demo.png" 
+                  alt="Demo Hệ thống Dịch Ngôn ngữ Ký hiệu"
+                  onclick="openLightbox(this.src, this.alt)"
+                  class="zoomable-img w-full h-full object-contain transition duration-300 group-hover:scale-[1.02]"
+                />
+                <span class="pointer-events-none absolute bottom-2.5 right-2.5 p-1.5 rounded-lg bg-slate-900/75 text-white opacity-0 group-hover:opacity-100 transition">
+                  <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+              <figcaption class="mt-2 font-mono text-xs text-slate-500 dark:text-slate-400 text-center" data-i18n="press1_cap2">
+                Giao diện ứng dụng nhận diện & dịch ngôn ngữ ký hiệu thời gian thực
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Nội dung bài báo -->
+          <div class="p-6 md:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-slate-500 dark:text-slate-400 mb-2">
+              <span class="inline-flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-semibold">
+                <i data-lucide="newspaper" class="w-3.5 h-3.5"></i>
+                <span data-i18n="press1_source">Sinh Viên Việt Nam — Tiền Phong Online • 07/06/2025</span>
+              </span>
+            </div>
+
+            <h3 class="text-lg md:text-xl font-bold text-slate-900 dark:text-white leading-snug" data-i18n="press1_title">
+              Dự án dịch ngôn ngữ ký hiệu của những sinh viên Trường ĐH Sư phạm Kỹ thuật TP.HCM
+            </h3>
+
+            <p class="mt-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n-html="press1_desc">
+              Bài viết trên <strong class="text-slate-900 dark:text-white">Tiền Phong Online</strong> giới thiệu dự án nghiên cứu của nhóm sinh viên Trường ĐH Sư phạm Kỹ thuật TP.HCM <span class="text-slate-500 dark:text-slate-400">(nay là Trường Đại học Công nghệ Kỹ thuật TP.HCM — HCM-UTE)</span> về hệ thống AI nhận diện, phiên dịch ngôn ngữ ký hiệu sang văn bản và giọng nói nhằm hỗ trợ giao tiếp cho cộng đồng người khiếm thính.
+            </p>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap gap-2 font-mono text-xs text-slate-600 dark:text-slate-300">
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Sign Language Translation</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">Computer Vision</span>
+                <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800">AI for Social Good</span>
+              </div>
+
+              <a href="https://svvn.tienphong.vn/du-an-dich-ngon-ngu-ky-hieu-cua-nhung-sinh-vien-truong-dh-su-pham-ky-thuat-tp-hcm-post1749195.tpo" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-mono font-medium shadow-2xs transition">
+                <span data-i18n="press1_btn">Đọc bài báo</span>
+                <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+              </a>
+            </div>
           </div>
         </article>
 
       </div>
     </section>
 
-    <!-- ==================== 4. CÔNG BỐ KHOA HỌC (PUBLICATIONS) ==================== -->
-    <section id="publications" class="py-14 border-b border-slate-200/70 dark:border-slate-800/80">
-      <h2 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-white mb-6" data-i18n="pub_heading">Công bố Khoa học</h2>
-
-      <div class="rounded-2xl bg-white/85 dark:bg-slate-900/75 backdrop-blur-sm border border-slate-200/80 dark:border-slate-800 p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <span class="inline-block font-mono text-xs font-medium text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/70 px-2.5 py-0.5 rounded mb-2">
-            ICCV 2025 Workshop
-          </span>
-          <h3 class="text-base md:text-lg font-bold text-slate-900 dark:text-white">
-            VGCRTrack: Multi-Camera 3D Tracking with View-Aware Geometric Center Refinement
-          </h3>
-          <p class="mt-1 text-sm text-slate-600 dark:text-slate-300" data-i18n="pub_authors">
-            Đồng tác giả (Co-Author) • International Conference on Computer Vision (ICCV) 2025 - Workshop
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 5. HỌC VẤN, THÀNH TÍCH & KỸ NĂNG ==================== -->
+    <!-- ==================== 6. HỌC VẤN, THÀNH TÍCH & KỸ NĂNG ==================== -->
     <section id="education" class="py-16 border-b border-slate-200/70 dark:border-slate-800/80 grid md:grid-cols-3 gap-10">
       
       <!-- Cột trái (2 phần): Học vấn & Thành tích -->
@@ -239,12 +648,14 @@
             <span class="font-mono text-xs text-slate-500 dark:text-slate-400" data-i18n="edu_time">10/2023 — Hiện tại</span>
           </div>
           <p class="text-sm text-blue-600 dark:text-blue-400 font-medium" data-i18n="edu_school">
-            Trường Đại học Công Nghệ Kỹ thuật TP.HCM (HCM-UTE)
+            Trường Đại học Công nghệ Kỹ thuật TP.HCM (HCM-UTE)
           </p>
 
-          <ul class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside" data-i18n-html="edu_awards">
+          <ul class="pt-2 border-t border-slate-100 dark:border-slate-800 space-y-2.5 text-sm text-slate-600 dark:text-slate-300 list-disc list-inside" data-i18n-html="edu_awards">
             <li>Thành viên phòng thí nghiệm <strong class="text-slate-900 dark:text-white">UTE AI Laboratory</strong> từ năm 2023.</li>
-            <li>Giải thưởng Nghiên cứu Khoa học Sinh viên <strong class="text-slate-900 dark:text-white">Euréka 2025</strong>.</li>
+            <li>
+              Giải thưởng Sinh viên Nghiên cứu Khoa học <strong class="text-slate-900 dark:text-white">Euréka lần thứ 27 (2025)</strong> — <strong class="text-blue-600 dark:text-blue-400">Lĩnh vực Công nghệ Thông tin</strong> (Đề tài duy nhất lĩnh vực CNTT của HCM-UTE).
+            </li>
             <li>Giải thưởng <strong class="text-slate-900 dark:text-white">HCMUTE Youth Awards 2025</strong> — Sinh viên Nghiên cứu Khoa học.</li>
             <li>Học bổng Khuyến khích Học tập loại Xuất sắc (Học kỳ 2/8).</li>
           </ul>
@@ -291,7 +702,7 @@
 
     </section>
 
-    <!-- ==================== 6. LIÊN HỆ ==================== -->
+    <!-- ==================== 7. LIÊN HỆ ==================== -->
     <section id="contact" class="py-16 text-center">
       <h2 class="text-xl md:text-2xl font-bold text-slate-900 dark:text-white" data-i18n="contact_heading">Liên hệ</h2>
       <p class="mt-2 text-sm text-slate-600 dark:text-slate-300" data-i18n="contact_desc">
@@ -313,7 +724,21 @@
     © 2026 <span data-i18n="nav_brand">Đặng Huy Hoàng</span>
   </footer>
 
-  <!-- ==================== SCRIPT CHUYỂN NGÔN NGỮ, SÁNG/TỐI & TƯƠNG TÁC ==================== -->
+  <!-- ==================== MODAL PHÓNG TO ẢNH (LIGHTBOX) ==================== -->
+  <div id="lightbox-modal" onclick="closeLightbox(event)"
+    class="fixed inset-0 z-[100] hidden bg-slate-950/85 backdrop-blur-sm p-4 sm:p-8 flex flex-col items-center justify-center">
+    <button onclick="closeLightbox()" aria-label="Đóng ảnh phóng to"
+      class="absolute top-4 right-4 sm:top-6 sm:right-6 p-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white transition cursor-pointer">
+      <i data-lucide="x" class="w-6 h-6"></i>
+    </button>
+
+    <div class="max-w-5xl w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="" class="max-h-[80vh] w-auto object-contain rounded-xl shadow-2xl bg-white dark:bg-slate-900" />
+      <p id="lightbox-caption" class="mt-3 text-center font-mono text-xs sm:text-sm text-slate-200 max-w-2xl"></p>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT CHUYỂN NGÔN NGỮ, SÁNG/TỐI, LỌC DỰ ÁN & LIGHTBOX ==================== -->
   <script>
     lucide.createIcons();
 
@@ -328,13 +753,95 @@
       localStorage.setItem('portfolio_theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
     }
 
-    // 2. Từ điển nội dung Tiếng Việt / Tiếng Anh
+    // 2. Xử lý Lightbox phóng to ảnh
+    function openLightbox(src, altText) {
+      const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      const caption = document.getElementById('lightbox-caption');
+      img.src = src;
+      img.alt = altText || '';
+      caption.innerText = altText || '';
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox(event) {
+      if (event && event.target.id !== 'lightbox-modal') return;
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // 3. Xử lý Lọc dự án & Mở rộng/Thu gọn
+    let currentFilter = 'all';
+    let showExtra = false;
+
+    function filterProjects(category) {
+      currentFilter = category;
+      const cards = document.querySelectorAll('.project-card');
+      const buttons = document.querySelectorAll('.filter-btn');
+      const toggleWrap = document.getElementById('toggle-projects-wrap');
+
+      // Cập nhật trạng thái nút lọc
+      buttons.forEach(btn => {
+        if (btn.getAttribute('data-filter') === category) {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-lg bg-blue-600 text-white font-semibold shadow-2xs transition cursor-pointer';
+        } else {
+          btn.className = 'filter-btn px-3 py-1.5 rounded-lg bg-white/80 dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-blue-400 transition cursor-pointer';
+        }
+      });
+
+      if (category === 'all') {
+        toggleWrap.classList.remove('hidden');
+        cards.forEach(card => {
+          const isExtra = card.getAttribute('data-extra') === 'true';
+          if (isExtra && !showExtra) {
+            card.classList.add('hidden');
+          } else {
+            card.classList.remove('hidden');
+          }
+        });
+      } else {
+        toggleWrap.classList.add('hidden');
+        cards.forEach(card => {
+          if (card.getAttribute('data-category') === category) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      }
+    }
+
+    function toggleExtraProjects() {
+      showExtra = !showExtra;
+      filterProjects('all');
+      updateExtraButtonLabel();
+    }
+
+    function updateExtraButtonLabel() {
+      const textEl = document.getElementById('toggle-projects-text');
+      const iconEl = document.getElementById('toggle-projects-icon');
+      if (!textEl || !iconEl) return;
+      textEl.innerText = showExtra
+        ? translations[currentLang].proj_show_less
+        : translations[currentLang].proj_show_more;
+      iconEl.style.transform = showExtra ? 'rotate(180deg)' : 'rotate(0deg)';
+      iconEl.style.transition = 'transform 0.2s ease';
+    }
+
+    // 4. Từ điển nội dung Tiếng Việt / Tiếng Anh
     const translations = {
       vi: {
         page_title: "Đặng Huy Hoàng — AI Research Portfolio",
         nav_brand: "Đặng Huy Hoàng",
         nav_projects: "Nghiên cứu",
         nav_publications: "Công bố",
+        nav_press: "Báo chí",
         nav_education: "Học vấn & Kỹ năng",
         nav_contact: "Liên hệ",
         hero_greeting: "Xin chào, tôi là Đặng Huy Hoàng",
@@ -342,21 +849,52 @@
         hero_location: "TP. Hồ Chí Minh, Việt Nam",
         hero_cv: "Xem CV (PDF)",
         projects_heading: "Kinh nghiệm Nghiên cứu",
+        filter_all: "Tất cả",
+        zoom_hint: "Phóng to",
+        proj_show_more: "Xem thêm dự án trước đó (1)",
+        proj_show_less: "Thu gọn danh sách",
+        proj0_tag: "NVIDIA AI City Challenge 2026 • Track 4 (04–07/2026)",
+        proj0_title: "Truy xuất Người theo Mô tả Văn bản & Hành vi Bất thường (Text-Based Person Re-ID)",
+        proj0_desc: 'Xây dựng hệ thống truy xuất đa phương thức (Cross-Modal Retrieval) trên tập chuẩn <strong class="text-slate-900 dark:text-white">Pedestrian Anomaly Behavior (PAB)</strong> quy mô lớn (hơn 36.700 ảnh gallery). Huấn luyện tinh chỉnh kết hợp bộ ba mô hình <strong class="text-slate-900 dark:text-white">CMP</strong>, <strong class="text-slate-900 dark:text-white">Meta PE-Core</strong> và <strong class="text-slate-900 dark:text-white">Qwen3-VL-Embedding</strong>, hợp nhất kết quả qua thuật toán <strong class="text-blue-600 dark:text-blue-400">Reciprocal Rank Fusion (RRF)</strong> trước khi tái xếp hạng tinh chỉnh bằng <strong class="text-slate-900 dark:text-white">Qwen3-VL-Reranker</strong> với prompt chuyên biệt.',
+        proj_lrlpr_tag: "ICPR 2026 Competition • Đầu năm 2026",
+        proj_lrlpr_title: "Nhận diện Biển số xe Đa khung hình Độ phân giải thấp (ICPR 2026 LRLPR)",
+        proj_lrlpr_desc: 'Thiết kế kiến trúc nhận diện chuỗi ký tự từ 5 khung hình liên tiếp cho bài toán <strong class="text-slate-900 dark:text-white">Low-Resolution License Plate Recognition (LRLPR)</strong>. Pipeline kết hợp <strong class="text-slate-900 dark:text-white">Spatial Transformer Network (STN)</strong> để căn chỉnh biến dạng không gian, trích xuất đặc trưng qua <strong class="text-slate-900 dark:text-white">ResNet34</strong> & <strong class="text-slate-900 dark:text-white">Multi-Head Channel Attention</strong>, hợp nhất thông tin theo thời gian bằng <strong class="text-blue-600 dark:text-blue-400">Attention Fusion</strong> và giải mã chuỗi qua <strong class="text-slate-900 dark:text-white">Transformer Encoder + CTC Head</strong>.',
         proj1_tag: "NVIDIA AI City Challenge • 04–07/2025",
         proj1_title: "Theo dõi Đa đối tượng 3D Đa camera (MC-MOT 3D)",
         proj1_desc: 'Thiết kế framework theo dõi 3D trực tuyến, đề xuất độ đo khoảng cách Fréchet theo quỹ đạo, 3D IoU và thuật toán tinh chỉnh tâm hình học <strong class="text-slate-900 dark:text-white">VGCR</strong>. Nhóm đạt <strong class="text-blue-600 dark:text-blue-400">Hạng 4 (Top 4) Track 1</strong> tại AI City Challenge 2025.',
+        proj2_cap1: "Mô hình phần cứng: Jetson Orin + Intel RealSense D455",
+        proj2_cap2: "Kết quả quét chiều sâu & dựng bản đồ 3D thời gian thực",
         proj2_tag: "Embedded AI • 03–04/2025",
         proj2_title: "Depth-Camera SLAM trên NVIDIA Jetson Orin",
         proj2_desc: 'Phát triển hệ thống AI nhúng tích hợp <strong class="text-slate-900 dark:text-white">NVIDIA Jetson Orin</strong> và camera chiều sâu <strong class="text-slate-900 dark:text-white">Intel RealSense D455</strong> để quét môi trường, tái tạo 3D và tối ưu pipeline suy luận thời gian thực phục vụ điều hướng robot.',
         pub_heading: "Công bố Khoa học",
-        pub_authors: "Đồng tác giả (Co-Author) • International Conference on Computer Vision (ICCV) 2025 - Workshop",
+        pub1_award: "Hạng 4 — NVIDIA AI City Challenge 2025 (Track 1)",
+        pub1_abstract: "Đề xuất framework theo dõi đa đối tượng 3D đa camera trực tuyến kết hợp cơ chế tinh chỉnh tâm hình học nhận biết góc nhìn (VGCR), độ đo khoảng cách Fréchet theo quỹ đạo và 3D IoU nhằm giảm sai số định vị không gian và nâng cao tính nhất quán theo thời gian.",
+        press_heading: "Báo chí & Truyền thông",
+        press_click_hint: "Bấm vào ảnh để phóng to đọc chi tiết",
+        press_eur_cap1: "Ấn phẩm tuyên dương đề tài duy nhất lĩnh vực CNTT của HCM-UTE",
+        press_eur_cap2: "Thông báo Vòng Chung kết Giải thưởng Euréka lần thứ 27 (2025)",
+        press_eur_source: "HCM-UTE Official Channels • Giải thưởng Euréka 2025",
+        press_eur_title: "Đại diện duy nhất lĩnh vực Công nghệ Thông tin của HCM-UTE tại Vòng Chung kết Giải thưởng Sinh viên Nghiên cứu Khoa học Euréka 2025",
+        press_eur_desc: 'Được các kênh truyền thông chính thức của Trường Đại học Công nghệ Kỹ thuật TP.HCM (<strong class="text-slate-900 dark:text-white">Tuổi Trẻ HCM-UTE</strong>, <strong class="text-slate-900 dark:text-white">HCMUTE Media</strong> và <strong class="text-slate-900 dark:text-white">Phòng Khoa học Công nghệ</strong>) tuyên dương khi trở thành <strong class="text-blue-600 dark:text-blue-400">đề tài duy nhất thuộc lĩnh vực Công nghệ Thông tin</strong> của trường xuất sắc tiến vào Vòng Chung kết và đạt giải thưởng <strong class="text-slate-900 dark:text-white">Euréka lần thứ 27 năm 2025</strong>.',
+        press_eur_btn1: "Tuổi Trẻ HCM-UTE",
+        press_eur_btn2: "HCMUTE Media",
+        press_eur_btn3: "Khoa học Công nghệ HCM-UTE",
+        press1_cap1: "Bài viết trên Chuyên trang Sinh Viên Việt Nam — Báo Tiền Phong",
+        press1_cap2: "Giao diện ứng dụng nhận diện & dịch ngôn ngữ ký hiệu thời gian thực",
+        press1_source: "Sinh Viên Việt Nam — Tiền Phong Online • 07/06/2025",
+        press1_title: "Dự án dịch ngôn ngữ ký hiệu của những sinh viên Trường ĐH Sư phạm Kỹ thuật TP.HCM",
+        press1_desc: 'Bài viết trên <strong class="text-slate-900 dark:text-white">Tiền Phong Online</strong> giới thiệu dự án nghiên cứu của nhóm sinh viên Trường ĐH Sư phạm Kỹ thuật TP.HCM <span class="text-slate-500 dark:text-slate-400">(nay là Trường Đại học Công nghệ Kỹ thuật TP.HCM — HCM-UTE)</span> về hệ thống AI nhận diện, phiên dịch ngôn ngữ ký hiệu sang văn bản và giọng nói nhằm hỗ trợ giao tiếp cho cộng đồng người khiếm thính.',
+        press1_btn: "Đọc bài báo",
         edu_heading: "Học vấn & Thành tích",
         edu_major: "Công nghệ Kỹ thuật Điện – Điện tử",
         edu_time: "10/2023 — Hiện tại",
         edu_school: "Trường Đại học Công nghệ Kỹ thuật TP.HCM (HCM-UTE)",
         edu_awards: `
           <li>Thành viên phòng thí nghiệm <strong class="text-slate-900 dark:text-white">UTE AI Laboratory</strong> từ năm 2023.</li>
-          <li>Giải thưởng Nghiên cứu Khoa học Sinh viên <strong class="text-slate-900 dark:text-white">Euréka 2025</strong>.</li>
+          <li>
+            Giải thưởng Sinh viên Nghiên cứu Khoa học <strong class="text-slate-900 dark:text-white">Euréka lần thứ 27 (2025)</strong> — <strong class="text-blue-600 dark:text-blue-400">Lĩnh vực Công nghệ Thông tin</strong> (Đề tài duy nhất lĩnh vực CNTT của HCM-UTE).
+          </li>
           <li>Giải thưởng <strong class="text-slate-900 dark:text-white">HCMUTE Youth Awards 2025</strong> — Sinh viên Nghiên cứu Khoa học.</li>
           <li>Học bổng Khuyến khích Học tập loại Xuất sắc (Học kỳ 2/8).</li>
         `,
@@ -373,6 +911,7 @@
         nav_brand: "Huy-Hoang Dang",
         nav_projects: "Research",
         nav_publications: "Publications",
+        nav_press: "Media & Press",
         nav_education: "Education & Skills",
         nav_contact: "Contact",
         hero_greeting: "Hi, I'm Huy-Hoang Dang",
@@ -380,21 +919,52 @@
         hero_location: "Ho Chi Minh City, Vietnam",
         hero_cv: "View CV (PDF)",
         projects_heading: "Research Experience",
+        filter_all: "All",
+        zoom_hint: "Zoom",
+        proj_show_more: "Show earlier project (1)",
+        proj_show_less: "Show fewer",
+        proj0_tag: "NVIDIA AI City Challenge 2026 • Track 4 (Apr–Jul 2026)",
+        proj0_title: "Text-Based Person Re-Identification & Anomaly Search (PAB Benchmark)",
+        proj0_desc: 'Developed a cross-modal retrieval pipeline for the large-scale <strong class="text-slate-900 dark:text-white">Pedestrian Anomaly Behavior (PAB)</strong> benchmark (36,700+ gallery images). Fine-tuned an ensemble of <strong class="text-slate-900 dark:text-white">CMP</strong>, <strong class="text-slate-900 dark:text-white">Meta PE-Core</strong>, and <strong class="text-slate-900 dark:text-white">Qwen3-VL-Embedding</strong>, fused rankings via <strong class="text-blue-600 dark:text-blue-400">Reciprocal Rank Fusion (RRF)</strong>, and refined Top-10 predictions using prompt-guided <strong class="text-slate-900 dark:text-white">Qwen3-VL-Reranker</strong>.',
+        proj_lrlpr_tag: "ICPR 2026 Competition • Early 2026",
+        proj_lrlpr_title: "Multi-Frame Low-Resolution License Plate Recognition (ICPR 2026 LRLPR)",
+        proj_lrlpr_desc: 'Designed a 5-frame sequence recognition architecture for the <strong class="text-slate-900 dark:text-white">ICPR 2026 Low-Resolution License Plate Recognition (LRLPR)</strong> challenge. The pipeline integrates a <strong class="text-slate-900 dark:text-white">Spatial Transformer Network (STN)</strong> for spatial rectification, <strong class="text-slate-900 dark:text-white">ResNet34</strong> with <strong class="text-slate-900 dark:text-white">Multi-Head Channel Attention</strong> for feature refinement, temporal <strong class="text-blue-600 dark:text-blue-400">Attention Fusion</strong>, and a <strong class="text-slate-900 dark:text-white">Transformer Encoder + CTC Head</strong> for sequence decoding.',
         proj1_tag: "NVIDIA AI City Challenge • Apr–Jul 2025",
         proj1_title: "Multi-camera Multi-Object Tracking 3D",
         proj1_desc: 'Designed an online multi-camera, multi-class 3D tracking framework featuring trajectory-level Fréchet distance, 3D IoU, and View-Aware Geometric Center Refinement (<strong class="text-slate-900 dark:text-white">VGCR</strong>). Placed <strong class="text-blue-600 dark:text-blue-400">4th in Track 1</strong> of the 2025 AI City Challenge.',
+        proj2_cap1: "Hardware Prototype: Jetson Orin + Intel RealSense D455",
+        proj2_cap2: "Real-Time Depth Sensing & 3D Point-Cloud Reconstruction",
         proj2_tag: "Embedded AI • Mar–Apr 2025",
         proj2_title: "Depth-Camera SLAM on NVIDIA Jetson Orin",
         proj2_desc: 'Developed an embedded AI system integrating <strong class="text-slate-900 dark:text-white">NVIDIA Jetson Orin</strong> with an <strong class="text-slate-900 dark:text-white">Intel RealSense D455</strong> depth camera for real-time environment scanning, 3D reconstruction, and optimized inference in robotics navigation.',
         pub_heading: "Publications",
-        pub_authors: "Co-Author • International Conference on Computer Vision (ICCV) 2025 - Workshop",
+        pub1_award: "4th Place — NVIDIA AI City Challenge 2025 (Track 1)",
+        pub1_abstract: "Proposed an online multi-camera 3D multi-object tracking framework incorporating View-Aware Geometric Center Refinement (VGCR), trajectory-level Fréchet distance, and 3D IoU to reduce spatial localization error and improve temporal consistency.",
+        press_heading: "Media & Press",
+        press_click_hint: "Click any image to zoom in",
+        press_eur_cap1: "Official Feature: Sole IT Finalist Representing HCM-UTE",
+        press_eur_cap2: "27th EUREKA Student Scientific Research Award Finalist Announcement",
+        press_eur_source: "HCM-UTE Official Channels • EUREKA Award 2025",
+        press_eur_title: "Sole Information Technology Finalist Representing HCM-UTE at the 27th EUREKA Student Scientific Research Award (2025)",
+        press_eur_desc: 'Featured across official university channels (<strong class="text-slate-900 dark:text-white">Youth HCM-UTE</strong>, <strong class="text-slate-900 dark:text-white">HCMUTE Media</strong>, and the <strong class="text-slate-900 dark:text-white">Office of Science & Technology</strong>) as the <strong class="text-blue-600 dark:text-blue-400">sole Information Technology project</strong> representing HCM-UTE to reach the National Finals and win the <strong class="text-slate-900 dark:text-white">27th EUREKA Award (2025)</strong>.',
+        press_eur_btn1: "Youth HCM-UTE",
+        press_eur_btn2: "HCMUTE Media",
+        press_eur_btn3: "Science & Tech HCM-UTE",
+        press1_cap1: "Featured Article on Sinh Vien Viet Nam — Tien Phong Online",
+        press1_cap2: "Real-Time Sign Language Recognition & Translation Interface",
+        press1_source: "Sinh Vien Viet Nam — Tien Phong Online • Jun 07, 2025",
+        press1_title: "Sign Language Translation Project by Students at HCM City University of Technology and Education",
+        press1_desc: 'Featured on <strong class="text-slate-900 dark:text-white">Tien Phong Online</strong>, highlighting our student-led AI research project at HCM-UTE <span class="text-slate-500 dark:text-slate-400">(formerly HCM City University of Technology and Education)</span> that recognizes and translates sign language into text and speech to bridge communication barriers for the deaf and hard-of-hearing community.',
+        press1_btn: "Read Article",
         edu_heading: "Education & Honors",
         edu_major: "Electrical & Electronics Engineering Technology",
         edu_time: "Oct 2023 — Present",
         edu_school: "Ho Chi Minh City University of Technology and Education (HCM-UTE)",
         edu_awards: `
           <li>Member of <strong class="text-slate-900 dark:text-white">UTE AI Laboratory</strong> since 2023.</li>
-          <li>Student Scientific Research Award — <strong class="text-slate-900 dark:text-white">EUREKA 2025</strong>.</li>
+          <li>
+            <strong class="text-slate-900 dark:text-white">27th EUREKA Student Scientific Research Award (2025)</strong> — <strong class="text-blue-600 dark:text-blue-400">Information Technology Field</strong> (Sole IT finalist representing HCM-UTE).
+          </li>
           <li><strong class="text-slate-900 dark:text-white">HCMUTE Youth Awards 2025</strong> — Student with Scientific Research.</li>
           <li>Education Encouragement Scholarship — Excellent (Semester 2/8).</li>
         `,
@@ -430,6 +1000,7 @@
         }
       });
 
+      updateExtraButtonLabel();
       document.getElementById('copy-btn').innerText = translations[lang].copy_btn;
       const viEl = document.getElementById('lang-vi');
       const enEl = document.getElementById('lang-en');
@@ -445,6 +1016,11 @@
 
     function toggleLanguage() {
       applyLanguage(currentLang === 'vi' ? 'en' : 'vi');
+    }
+
+    function toggleBibtex(id) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden');
     }
 
     function copyEmail() {
