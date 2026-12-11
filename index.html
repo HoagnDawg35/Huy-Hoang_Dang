@@ -1664,6 +1664,12 @@
         }
       });
     })();
+
+    
+    if (window.location.search.includes('fbclid')) {
+      const cleanUrl = window.location.origin + window.location.pathname + window.location.hash;
+      window.history.replaceState({}, document.title, cleanUrl);
+    }
   </script>
 </body>
 </html>
