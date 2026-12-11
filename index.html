@@ -137,30 +137,30 @@
 
   <!-- ==================== 1. THANH ĐIỀU HƯỚNG (NAVBAR) ==================== -->
   <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/70 dark:border-slate-800/80 transition-colors">
-    <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between">
-      <a href="#" class="font-mono font-bold text-base md:text-lg text-slate-900 dark:text-white tracking-tight" data-i18n="nav_brand">
+    <div class="max-w-5xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
+      <a href="#" class="font-mono font-bold text-base md:text-lg text-slate-900 dark:text-white tracking-tight whitespace-nowrap shrink-0" data-i18n="nav_brand">
         Đặng Huy Hoàng
       </a>
 
-      <div class="flex items-center gap-4 md:gap-7">
-        <nav class="hidden md:flex items-center gap-5 lg:gap-6 text-sm lg:text-base font-medium text-slate-600 dark:text-slate-300">
+      <div class="flex items-center gap-4 lg:gap-6">
+        <nav class="hidden md:flex items-center gap-4 lg:gap-5 text-sm lg:text-base font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">
           <a href="#projects" class="hover:text-blue-600 dark:hover:text-blue-400 transition" data-i18n="nav_projects">Nghiên cứu</a>
           <a href="#publications" class="hover:text-blue-600 dark:hover:text-blue-400 transition" data-i18n="nav_publications">Công bố</a>
           <a href="#press" class="hover:text-blue-600 dark:hover:text-blue-400 transition" data-i18n="nav_press">Báo chí</a>
           <a href="#education" class="hover:text-blue-600 dark:hover:text-blue-400 transition" data-i18n="nav_education">Học vấn & Kỹ năng</a>
           <a href="#contact" class="hover:text-blue-600 dark:hover:text-blue-400 transition" data-i18n="nav_contact">Liên hệ</a>
         </nav>
-        
-        <button type="button" id="cmd-trigger-btn" aria-label="Mở bảng lệnh nhanh"
-            class="hidden sm:inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-100/80 dark:bg-slate-900 hover:bg-slate-200/70 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono text-slate-500 dark:text-slate-400 transition cursor-pointer">
-            <i data-lucide="terminal" class="w-3.5 h-3.5 text-blue-600 dark:text-blue-400"></i>
-            <span>⌘K</span>
-        </button>
 
-        <!-- Cụm nút chức năng: Chuyển ngôn ngữ + Chuyển Sáng/Tối -->
-        <div class="flex items-center gap-2.5">
+        <!-- Cụm nút chức năng: giữ nguyên size to như ban đầu -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="cmd-trigger-btn" aria-label="Mở bảng lệnh nhanh"
+            class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-sm md:text-base font-mono font-medium text-slate-600 dark:text-slate-300 transition cursor-pointer">
+            <i data-lucide="terminal" class="w-4 h-4 text-blue-600 dark:text-blue-400"></i>
+            <span>⌘K</span>
+          </button>
+
           <button onclick="toggleLanguage()" aria-label="Chuyển đổi ngôn ngữ / Switch language"
-            class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-sm md:text-base font-mono transition cursor-pointer">
+            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm text-sm md:text-base font-mono transition cursor-pointer">
             <i data-lucide="globe" class="w-4 h-4 md:w-5 md:h-5 text-blue-600 dark:text-blue-400"></i>
             <span id="lang-vi" class="px-2 py-0.5 rounded-lg bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-bold transition">VI</span>
             <span class="text-slate-300 dark:text-slate-600">/</span>
@@ -178,7 +178,6 @@
 
     <!-- Nav mobile: cuộn ngang -->
     <nav class="md:hidden no-scrollbar border-t border-slate-200/70 dark:border-slate-800/80 overflow-x-auto">
-    <!-- <nav class="md:hidden border-t border-slate-200/70 dark:border-slate-800/80 overflow-x-auto"> -->
       <div class="flex gap-5 px-6 py-2.5 text-sm font-medium whitespace-nowrap text-slate-600 dark:text-slate-300">
         <a href="#projects" data-i18n="nav_projects">Nghiên cứu</a>
         <a href="#publications" data-i18n="nav_publications">Công bố</a>
@@ -264,7 +263,7 @@
             width="256" height="288" fetchpriority="high" class="w-full h-full object-cover object-[50%_65%] scale-[1.12]"
           />
 
-<!-- Lớp phủ Computer Vision HUD (mặc định ẩn) -->
+          <!-- Lớp phủ Computer Vision HUD (mặc định ẩn) -->
           <div id="cv-overlay" class="hidden pointer-events-none absolute inset-0 cv-grid-hud bg-slate-950/15">
             
             <!-- Telemetry góc trên (có nền tối mờ để không bị chìm vào nền lá) -->
@@ -902,7 +901,7 @@
     © 2026 <span data-i18n="nav_brand">Đặng Huy Hoàng</span>
   </footer>
 
-  <<!-- ==================== FLOATING WIDGET: FIRE COMBO & VISIT COUNT ==================== -->
+  <!-- ==================== FLOATING WIDGET: FIRE COMBO & VISIT COUNT ==================== -->
   <div id="floating-stats"
     class="fixed bottom-6 right-6 z-50 flex items-center gap-3.5 px-5 py-2.5 rounded-full bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border border-slate-200/80 dark:border-slate-700/80 shadow-lg hover:shadow-xl transition-all duration-300">
     
@@ -927,7 +926,7 @@
 
   <script>
     (function () {
-      const COUNTER_NAMESPACE = 'hoagndawg35-portfolio';
+      const COUNTER_NAMESPACE = 'hoagndawg35-portfolio-live';
       const COUNTER_BASE_URL = `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}`;
       const isLocalEnv = ['localhost', '127.0.0.1', ''].includes(location.hostname) || location.protocol === 'file:';
 
@@ -1376,141 +1375,141 @@
     }), { threshold: 0.1 });
     document.querySelectorAll('main section').forEach(el => { el.classList.add('reveal'); io.observe(el); });
 
-    // 5. Easter Egg: Roll Avatar khi click
-    const avatarList = [
-      './documents/DangHuyHoang_avt.jpg',      // Ảnh chính mặc định
-      './documents/dumb.png',    // Ảnh thứ 2 (đổi thành đường dẫn ảnh của bạn)
-      // './documents/DangHuyHoang_avt_3.jpg', // Có thể thêm ảnh thứ 3, 4...
-    ];
-    let currentAvatarIdx = 0;
-    let isRolling = false;
+    // // 5. Easter Egg: Roll Avatar khi click
+    // const avatarList = [
+    //   './documents/DangHuyHoang_avt.jpg',      // Ảnh chính mặc định
+    //   './documents/dumb.png',    // Ảnh thứ 2 (đổi thành đường dẫn ảnh của bạn)
+    //   // './documents/DangHuyHoang_avt_3.jpg', // Có thể thêm ảnh thứ 3, 4...
+    // ];
+    // let currentAvatarIdx = 0;
+    // let isRolling = false;
 
-    function rollAvatar() {
-      if (isRolling || avatarList.length < 2) return;
-      isRolling = true;
+    // function rollAvatar() {
+    //   if (isRolling || avatarList.length < 2) return;
+    //   isRolling = true;
 
-      const card = document.getElementById('avatar-card');
-      const img = document.getElementById('hero-avatar');
+    //   const card = document.getElementById('avatar-card');
+    //   const img = document.getElementById('hero-avatar');
 
-      card.classList.add('is-rolling');
+    //   card.classList.add('is-rolling');
 
-      // Đổi ảnh tại thời điểm 300ms (giữa vòng xoay)
-      setTimeout(() => {
-        currentAvatarIdx = (currentAvatarIdx + 1) % avatarList.length;
-        img.src = avatarList[currentAvatarIdx];
-      }, 300);
+    //   // Đổi ảnh tại thời điểm 300ms (giữa vòng xoay)
+    //   setTimeout(() => {
+    //     currentAvatarIdx = (currentAvatarIdx + 1) % avatarList.length;
+    //     img.src = avatarList[currentAvatarIdx];
+    //   }, 300);
 
-      // Reset trạng thái sau khi xoay xong 650ms để lần bấm tiếp theo vẫn xoay tiếp
-      setTimeout(() => {
-        card.style.transition = 'none';
-        card.classList.remove('is-rolling');
-        void card.offsetWidth; // Ép trình duyệt reflow trước khi bật lại transition
-        card.style.transition = '';
-        isRolling = false;
-      }, 650);
+    //   // Reset trạng thái sau khi xoay xong 650ms để lần bấm tiếp theo vẫn xoay tiếp
+    //   setTimeout(() => {
+    //     card.style.transition = 'none';
+    //     card.classList.remove('is-rolling');
+    //     void card.offsetWidth; // Ép trình duyệt reflow trước khi bật lại transition
+    //     card.style.transition = '';
+    //     isRolling = false;
+    //   }, 650);
 
-      // 6. Hệ thống Visit Count & Fire Reaction (CounterAPI + Local Fallback)
-    const COUNTER_NAMESPACE = 'hoagndawg35-portfolio-live';
-    const COUNTER_BASE_URL = `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}`;
-    const isLocalEnv = ['localhost', '127.0.0.1', ''].includes(location.hostname) || location.protocol === 'file:';
+    //   // 6. Hệ thống Visit Count & Fire Reaction (CounterAPI + Local Fallback)
+    // const COUNTER_NAMESPACE = 'hoagndawg35-portfolio-live';
+    // const COUNTER_BASE_URL = `https://api.counterapi.dev/v1/${COUNTER_NAMESPACE}`;
+    // const isLocalEnv = ['localhost', '127.0.0.1', ''].includes(location.hostname) || location.protocol === 'file:';
 
-    function formatStatNumber(num) {
-      if (typeof num !== 'number' || isNaN(num)) return '0';
-      return num >= 1000 ? (num / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : num.toString();
-    }
+    // function formatStatNumber(num) {
+    //   if (typeof num !== 'number' || isNaN(num)) return '0';
+    //   return num >= 1000 ? (num / 1000).toFixed(1).replace(/\.0$/, '') + 'k' : num.toString();
+    // }
 
-    function updateFireUI(isFired, count) {
-      const btn = document.getElementById('fire-btn');
-      const countEl = document.getElementById('fire-count');
-      if (typeof count === 'number') {
-        countEl.innerText = formatStatNumber(count);
-        localStorage.setItem('portfolio_fire_cache', String(count));
-      }
+    // function updateFireUI(isFired, count) {
+    //   const btn = document.getElementById('fire-btn');
+    //   const countEl = document.getElementById('fire-count');
+    //   if (typeof count === 'number') {
+    //     countEl.innerText = formatStatNumber(count);
+    //     localStorage.setItem('portfolio_fire_cache', String(count));
+    //   }
 
-      if (isFired) {
-        btn.classList.add('bg-orange-100/90', 'dark:bg-orange-950/70', 'text-orange-600', 'dark:text-orange-400', 'ring-1', 'ring-orange-300', 'dark:ring-orange-700/70');
-        btn.classList.remove('text-slate-700', 'dark:text-slate-200');
-      } else {
-        btn.classList.remove('bg-orange-100/90', 'dark:bg-orange-950/70', 'text-orange-600', 'dark:text-orange-400', 'ring-1', 'ring-orange-300', 'dark:ring-orange-700/70');
-        btn.classList.add('text-slate-700', 'dark:text-slate-200');
-      }
-    }
+    //   if (isFired) {
+    //     btn.classList.add('bg-orange-100/90', 'dark:bg-orange-950/70', 'text-orange-600', 'dark:text-orange-400', 'ring-1', 'ring-orange-300', 'dark:ring-orange-700/70');
+    //     btn.classList.remove('text-slate-700', 'dark:text-slate-200');
+    //   } else {
+    //     btn.classList.remove('bg-orange-100/90', 'dark:bg-orange-950/70', 'text-orange-600', 'dark:text-orange-400', 'ring-1', 'ring-orange-300', 'dark:ring-orange-700/70');
+    //     btn.classList.add('text-slate-700', 'dark:text-slate-200');
+    //   }
+    // }
 
-    async function initPortfolioStats() {
-      const visitEl = document.getElementById('visit-count');
-      const hasFired = localStorage.getItem('portfolio_fired') === 'true';
-      const hasVisitedSession = sessionStorage.getItem('portfolio_visited') === 'true';
+    // async function initPortfolioStats() {
+    //   const visitEl = document.getElementById('visit-count');
+    //   const hasFired = localStorage.getItem('portfolio_fired') === 'true';
+    //   const hasVisitedSession = sessionStorage.getItem('portfolio_visited') === 'true';
 
-      // Lấy dữ liệu cache cục bộ trước để hiển thị tức thì (không bao giờ bị --)
-      let localVisits = parseInt(localStorage.getItem('portfolio_visit_cache') || '0', 10);
-      let localFires = parseInt(localStorage.getItem('portfolio_fire_cache') || (hasFired ? '1' : '0'), 10);
+    //   // Lấy dữ liệu cache cục bộ trước để hiển thị tức thì (không bao giờ bị --)
+    //   let localVisits = parseInt(localStorage.getItem('portfolio_visit_cache') || '0', 10);
+    //   let localFires = parseInt(localStorage.getItem('portfolio_fire_cache') || (hasFired ? '1' : '0'), 10);
 
-      if (!hasVisitedSession) {
-        localVisits += 1;
-        localStorage.setItem('portfolio_visit_cache', String(localVisits));
-        sessionStorage.setItem('portfolio_visited', 'true');
-      }
-      visitEl.innerText = formatStatNumber(localVisits);
-      updateFireUI(hasFired, localFires);
+    //   if (!hasVisitedSession) {
+    //     localVisits += 1;
+    //     localStorage.setItem('portfolio_visit_cache', String(localVisits));
+    //     sessionStorage.setItem('portfolio_visited', 'true');
+    //   }
+    //   visitEl.innerText = formatStatNumber(localVisits);
+    //   updateFireUI(hasFired, localFires);
 
-      // Nếu đang chạy ở localhost thì dừng tại đây (tránh rác dữ liệu thật trên server)
-      if (isLocalEnv) return;
+    //   // Nếu đang chạy ở localhost thì dừng tại đây (tránh rác dữ liệu thật trên server)
+    //   if (isLocalEnv) return;
 
-      // Đồng bộ với CounterAPI khi chạy trên domain thật (GitHub Pages)
-      try {
-        const visitEndpoint = hasVisitedSession ? `${COUNTER_BASE_URL}/visits` : `${COUNTER_BASE_URL}/visits/up`;
-        const res = await fetch(visitEndpoint);
-        if (res.ok) {
-          const data = await res.json();
-          visitEl.innerText = formatStatNumber(data.count);
-          localStorage.setItem('portfolio_visit_cache', String(data.count));
-        }
-      } catch (_) {}
+    //   // Đồng bộ với CounterAPI khi chạy trên domain thật (GitHub Pages)
+    //   try {
+    //     const visitEndpoint = hasVisitedSession ? `${COUNTER_BASE_URL}/visits` : `${COUNTER_BASE_URL}/visits/up`;
+    //     const res = await fetch(visitEndpoint);
+    //     if (res.ok) {
+    //       const data = await res.json();
+    //       visitEl.innerText = formatStatNumber(data.count);
+    //       localStorage.setItem('portfolio_visit_cache', String(data.count));
+    //     }
+    //   } catch (_) {}
 
-      try {
-        const res = await fetch(`${COUNTER_BASE_URL}/fires`);
-        if (res.ok) {
-          const data = await res.json();
-          updateFireUI(hasFired, data.count);
-        }
-      } catch (_) {}
-    }
+    //   try {
+    //     const res = await fetch(`${COUNTER_BASE_URL}/fires`);
+    //     if (res.ok) {
+    //       const data = await res.json();
+    //       updateFireUI(hasFired, data.count);
+    //     }
+    //   } catch (_) {}
+    // }
 
-    let isFireProcessing = false;
-    async function toggleFire() {
-      if (isFireProcessing) return;
-      isFireProcessing = true;
+    // let isFireProcessing = false;
+    // async function toggleFire() {
+    //   if (isFireProcessing) return;
+    //   isFireProcessing = true;
 
-      const iconEl = document.getElementById('fire-icon');
-      const wasFired = localStorage.getItem('portfolio_fired') === 'true';
-      const nextFired = !wasFired;
+    //   const iconEl = document.getElementById('fire-icon');
+    //   const wasFired = localStorage.getItem('portfolio_fired') === 'true';
+    //   const nextFired = !wasFired;
 
-      iconEl.classList.remove('fire-pop');
-      void iconEl.offsetWidth;
-      iconEl.classList.add('fire-pop');
+    //   iconEl.classList.remove('fire-pop');
+    //   void iconEl.offsetWidth;
+    //   iconEl.classList.add('fire-pop');
 
-      // Cập nhật số ngay lập tức trên giao diện (Optimistic UI)
-      const currentCache = parseInt(localStorage.getItem('portfolio_fire_cache') || '0', 10);
-      const nextCount = Math.max(0, currentCache + (nextFired ? 1 : -1));
-      localStorage.setItem('portfolio_fired', String(nextFired));
-      updateFireUI(nextFired, nextCount);
+    //   // Cập nhật số ngay lập tức trên giao diện (Optimistic UI)
+    //   const currentCache = parseInt(localStorage.getItem('portfolio_fire_cache') || '0', 10);
+    //   const nextCount = Math.max(0, currentCache + (nextFired ? 1 : -1));
+    //   localStorage.setItem('portfolio_fired', String(nextFired));
+    //   updateFireUI(nextFired, nextCount);
 
-      if (!isLocalEnv) {
-        try {
-          const action = nextFired ? 'up' : 'down';
-          const res = await fetch(`${COUNTER_BASE_URL}/fires/${action}`);
-          if (res.ok) {
-            const data = await res.json();
-            updateFireUI(nextFired, Math.max(0, data.count));
-          }
-        } catch (_) {}
-      }
+    //   if (!isLocalEnv) {
+    //     try {
+    //       const action = nextFired ? 'up' : 'down';
+    //       const res = await fetch(`${COUNTER_BASE_URL}/fires/${action}`);
+    //       if (res.ok) {
+    //         const data = await res.json();
+    //         updateFireUI(nextFired, Math.max(0, data.count));
+    //       }
+    //     } catch (_) {}
+    //   }
 
-      isFireProcessing = false;
-    }
+    //   isFireProcessing = false;
+    // }
 
-    initPortfolioStats();  
-    }
+    // initPortfolioStats();  
+    // }
   </script>
 
   <script>
@@ -1616,7 +1615,7 @@
       initStats();
     })();
 
-// Tính năng #1: Computer Vision HUD Mode trên Avatar
+    // Tính năng #1: Computer Vision HUD Mode trên Avatar
     (function () {
       const wrapper = document.getElementById('avatar-wrapper');
       const overlay = document.getElementById('cv-overlay');
