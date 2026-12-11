@@ -1,5 +1,7 @@
 # Huy-Hoang Dang — AI Research Portfolio
 
+**Portfolio is now live at: https://hoagndawg35.github.io/Huy-Hoang_Dang/**
+
 Personal academic and research portfolio of **Đặng Huy Hoàng (Huy-Hoang Dang)**, showcasing work in **Multimodal Disentangled Representation Learning**, **Computer Vision**, **Cross-Modal Retrieval**, and **Embedded AI**.
 
 ---
